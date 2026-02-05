@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MembershipRole {
+  OWNER
+  STAFF
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  name        String?
+  createdAt   DateTime     @default(now())
+  memberships Membership[]
+}
+
+model Business {
+  id          String           @id @default(cuid())
+  name        String
+  slug        String           @unique
+  phone       String?
+  email       String?
+  address     String?
+  timezone    String           @default("Australia/Sydney")
+  createdAt   DateTime         @default(now())
+  services    Service[]
+  bookings    Booking[]
+  settings    BusinessSettings?
+  memberships Membership[]
+}
+
+model Membership {
+  id         String         @id @default(cuid())
+  userId     String
+  businessId String
+  role       MembershipRole @default(OWNER)
+  user       User           @relation(fields: [userId], references: [id])
+  business   Business       @relation(fields: [businessId], references: [id])
+
+  @@unique([userId, businessId])
+}
+
+model Service {
+  id          String    @id @default(cuid())
+  businessId  String
+  name        String
+  durationMin Int
+  priceCents  Int
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  business    Business  @relation(fields: [businessId], references: [id])
+  bookings    Booking[]
+}
+
+model Booking {
+  id               String        @id @default(cuid())
+  businessId       String
+  serviceId        String
+  customerName     String
+  customerPhone    String?
+  customerEmail    String?
+  notes            String?
+  startTime        DateTime
+  endTime          DateTime
+  status           BookingStatus @default(PENDING)
+  reminder24hSent  Boolean       @default(false)
+  reminder2hSent   Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  business         Business      @relation(fields: [businessId], references: [id])
+  service          Service       @relation(fields: [serviceId], references: [id])
+
+  @@index([businessId, startTime])
+}
+
+model BusinessSettings {
+  id          String   @id @default(cuid())
+  businessId  String   @unique
+  workDays    String   @default("MON,TUE,WED,THU,FRI")
+  openTime    String   @default("09:00")
+  closeTime   String   @default("17:00")
+  reminder24h Boolean  @default(true)
+  reminder2h  Boolean  @default(true)
+  business    Business @relation(fields: [businessId], references: [id])
+}
