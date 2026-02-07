@@ -12,6 +12,7 @@ type Booking = {
   startTime: string;
   endTime: string;
   status: "PENDING" | "CONFIRMED" | "CANCELLED";
+  refunded: boolean;
   service: { name: string };
 };
 
@@ -57,8 +58,17 @@ export default function BookingManager() {
     await loadBookings();
   };
 
+  const markRefunded = async (bookingId: string) => {
+    await fetch(`/api/app/bookings/${bookingId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refunded: true }),
+    });
+    await loadBookings();
+  };
+
   return (
-    <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
+    <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex flex-wrap items-center gap-3">
         <label className="text-sm font-medium text-slate-700">
           Date
@@ -66,7 +76,7 @@ export default function BookingManager() {
             type="date"
             value={date}
             onChange={(event) => setDate(event.target.value)}
-            className="ml-2 rounded-lg border border-slate-200 px-2 py-1 text-sm"
+            className="ml-2 rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm shadow-sm"
           />
         </label>
         <label className="text-sm font-medium text-slate-700">
@@ -76,7 +86,7 @@ export default function BookingManager() {
             onChange={(event) =>
               setStatus(event.target.value as (typeof statusOptions)[number])
             }
-            className="ml-2 rounded-lg border border-slate-200 px-2 py-1 text-sm"
+            className="ml-2 rounded-lg border border-slate-200 bg-white px-2 py-1 text-sm shadow-sm"
           >
             {statusOptions.map((option) => (
               <option key={option} value={option}>
@@ -97,7 +107,7 @@ export default function BookingManager() {
         {bookings.map((booking) => (
           <div
             key={booking.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-100 px-4 py-3"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3"
           >
             <div>
               <p className="font-medium text-slate-900">
@@ -105,13 +115,14 @@ export default function BookingManager() {
               </p>
               <p className="text-xs text-slate-500">
                 {new Date(booking.startTime).toLocaleString()} · {booking.status}
+                {booking.refunded ? " · Refunded" : ""}
               </p>
             </div>
             <div className="flex gap-2">
               {booking.status !== "CONFIRMED" && (
                 <button
                   onClick={() => updateStatus(booking.id, "CONFIRMED")}
-                  className="rounded-md border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-600"
+                  className="rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-semibold text-emerald-700"
                 >
                   Confirm
                 </button>
@@ -119,9 +130,17 @@ export default function BookingManager() {
               {booking.status !== "CANCELLED" && (
                 <button
                   onClick={() => updateStatus(booking.id, "CANCELLED")}
-                  className="rounded-md border border-rose-200 px-3 py-1 text-xs font-semibold text-rose-600"
+                  className="rounded-full border border-rose-200 bg-white px-3 py-1 text-xs font-semibold text-rose-700"
                 >
                   Cancel
+                </button>
+              )}
+              {booking.status === "CANCELLED" && !booking.refunded && (
+                <button
+                  onClick={() => markRefunded(booking.id)}
+                  className="rounded-full border border-amber-200 bg-white px-3 py-1 text-xs font-semibold text-amber-700"
+                >
+                  Refund
                 </button>
               )}
             </div>

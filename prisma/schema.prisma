@@ -75,6 +75,7 @@ model Booking {
   startTime        DateTime
   endTime          DateTime
   status           BookingStatus @default(PENDING)
+  refunded         Boolean       @default(false)
   reminder24hSent  Boolean       @default(false)
   reminder2hSent   Boolean       @default(false)
   createdAt        DateTime      @default(now())

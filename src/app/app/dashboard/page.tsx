@@ -7,9 +7,9 @@ export default async function DashboardPage() {
   if (!business) {
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h1 className="text-lg font-semibold">Dashboard</h1>
+        <h1 className="text-lg font-semibold">Overview</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Sign in to view your dashboard.
+          Sign in to view your overview.
         </p>
       </div>
     );
@@ -40,19 +40,19 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-slate-900">Dashboard</h1>
+        <h1 className="text-2xl font-semibold text-slate-900">Overview</h1>
         <p className="text-sm text-slate-500">
           Business: {business.name} · /{business.slug}
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <p className="text-sm text-slate-500">Bookings today</p>
           <p className="mt-2 text-3xl font-semibold text-slate-900">
             {todayCount}
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <p className="text-sm text-slate-500">Upcoming bookings</p>
           <p className="mt-2 text-3xl font-semibold text-slate-900">
             {upcomingCount}

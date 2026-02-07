@@ -34,14 +34,14 @@ export default async function CustomerBookingsPage() {
 
       <div className="space-y-3">
         {bookings.length === 0 && (
-          <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
+          <p className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600 shadow-sm">
             No bookings found.
           </p>
         )}
         {bookings.map((booking) => (
           <div
             key={booking.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
           >
             <div>
               <p className="font-medium text-slate-900">
@@ -49,6 +49,7 @@ export default async function CustomerBookingsPage() {
               </p>
               <p className="text-xs text-slate-500">
                 {booking.startTime.toLocaleString()} · {booking.status}
+                {booking.refunded ? " · Refunded" : ""}
               </p>
             </div>
             <div className="text-xs text-slate-500">

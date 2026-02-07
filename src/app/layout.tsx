@@ -28,7 +28,17 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ClerkProvider>{children}</ClerkProvider>
+        <ClerkProvider>
+          <div className="flex min-h-screen flex-col">
+            <div className="flex-1">{children}</div>
+            <footer className="border-t border-slate-200 bg-white/90 backdrop-blur">
+              <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm text-slate-500">
+                <span>© 2026 Booking + Reminders</span>
+                <span>Trusted scheduling for service teams</span>
+              </div>
+            </footer>
+          </div>
+        </ClerkProvider>
       </body>
     </html>
   );

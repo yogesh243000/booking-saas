@@ -98,8 +98,8 @@ export default function PublicBooking({ slug }: { slug: string }) {
 
   if (status === "success") {
     return (
-      <div className="min-h-screen bg-slate-50 px-6 py-16">
-        <div className="mx-auto w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="min-h-screen bg-transparent px-6 py-16">
+        <div className="mx-auto w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
           <h1 className="text-2xl font-semibold text-slate-900">
             Booking confirmed
           </h1>
@@ -107,7 +107,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
             Thanks! We&apos;ll be in touch soon with your appointment details.
           </p>
           <button
-            className="mt-6 rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold"
+            className="mt-6 rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50"
             onClick={() => {
               setStatus("idle");
               setCustomerName("");
@@ -124,13 +124,13 @@ export default function PublicBooking({ slug }: { slug: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-6 py-12">
+    <div className="min-h-screen bg-transparent px-6 py-12">
       <div className="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+          <p className="text-sm font-semibold uppercase tracking-wide text-slate-400">
             {slug}
           </p>
-          <h1 className="mt-2 text-3xl font-semibold text-slate-900">
+          <h1 className="mt-2 text-3xl font-semibold text-slate-950">
             Book your appointment
           </h1>
           <p className="mt-2 text-sm text-slate-600">
@@ -141,7 +141,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
             <label className="block text-sm font-medium text-slate-700">
               Service
               <select
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-400 focus:outline-none"
                 value={serviceId}
                 onChange={(event) => setServiceId(event.target.value)}
                 disabled={services.length === 0}
@@ -162,7 +162,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
               Date
               <input
                 type="date"
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-400 focus:outline-none"
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
               />
@@ -183,10 +183,10 @@ export default function PublicBooking({ slug }: { slug: string }) {
                     key={slot}
                     type="button"
                     onClick={() => setSelectedSlot(slot)}
-                    className={`rounded-lg border px-3 py-2 text-xs font-semibold ${
+                    className={`rounded-full border px-3 py-2 text-xs font-semibold shadow-sm ${
                       selectedSlot === slot
                         ? "border-slate-900 bg-slate-900 text-white"
-                        : "border-slate-200 bg-white text-slate-700"
+                        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                     }`}
                   >
                     {new Date(slot).toLocaleTimeString([], {
@@ -200,7 +200,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
             <label className="block text-sm font-medium text-slate-700">
               Name
               <input
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-400 focus:outline-none"
                 value={customerName}
                 onChange={(event) => setCustomerName(event.target.value)}
                 required
@@ -210,7 +210,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
               Email
               <input
                 type="email"
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-400 focus:outline-none"
                 value={customerEmail}
                 onChange={(event) => setCustomerEmail(event.target.value)}
               />
@@ -218,7 +218,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
             <label className="block text-sm font-medium text-slate-700">
               Phone
               <input
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-400 focus:outline-none"
                 value={customerPhone}
                 onChange={(event) => setCustomerPhone(event.target.value)}
               />
@@ -226,7 +226,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
             <label className="block text-sm font-medium text-slate-700">
               Notes
               <textarea
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-slate-400 focus:outline-none"
                 rows={3}
                 value={notes}
                 onChange={(event) => setNotes(event.target.value)}
@@ -235,7 +235,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
             {error && <p className="text-sm text-rose-600">{error}</p>}
             <button
               type="submit"
-              className="w-full rounded-lg bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800"
+              className="w-full rounded-full bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-slate-800"
               disabled={services.length === 0}
             >
               Request booking
@@ -243,7 +243,7 @@ export default function PublicBooking({ slug }: { slug: string }) {
           </form>
         </div>
 
-        <aside className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <aside className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-slate-900">How it works</h2>
           <div className="mt-4 space-y-3 text-sm text-slate-600">
             <p>Select a service and pick a time that suits you.</p>

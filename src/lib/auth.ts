@@ -39,6 +39,23 @@ export async function getUserBusiness() {
   return membership?.business ?? null;
 }
 
+export async function getUserMembership() {
+  const auth = await getDbUser();
+  if (!auth) return null;
+
+  const membership = await prisma.membership.findFirst({
+    where: { userId: auth.dbUser.id },
+    include: { business: { include: { settings: true } } },
+  });
+
+  if (!membership) return null;
+
+  return {
+    membership,
+    business: membership.business,
+  };
+}
+
 export async function ensureBusinessForUser() {
   const auth = await getDbUser();
   if (!auth) return null;
